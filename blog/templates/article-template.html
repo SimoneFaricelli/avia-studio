@@ -6,6 +6,21 @@
 
   <title>{{TITLE}} | AVIA STUDIO</title>
   <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{CANONICAL_URL}}">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{TITLE}} | AVIA STUDIO">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL_URL}}">
+  <meta property="og:image" content="{{ABSOLUTE_IMAGE_URL}}">
+  <meta property="og:site_name" content="AVIA STUDIO">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}} | AVIA STUDIO">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{ABSOLUTE_IMAGE_URL}}">
+
+  <script type="application/ld+json">{{BLOGPOSTING_JSON_LD}}</script>
 
   <link rel="stylesheet" href="../../style.css">
 </head>
@@ -21,7 +36,7 @@
 
       <div>
         <a href="/">Home</a>
-        <a href="/products/tutor-ai">Products</a>
+        <a href="/products/tutor-ai/">Products</a>
         <a href="/blog/">Blog</a>
         <a href="/#contact">Contact</a>
       </div>
@@ -54,6 +69,17 @@
       <div class="article-content">
         {{CONTENT}}
       </div>
+
+      <section class="article-related-links">
+        <h2>Related Guides</h2>
+        <ul>
+          {{RELATED_LINKS}}
+        </ul>
+        <p>
+          Looking for role-based AI training for your team?
+          <a href="/products/tutor-ai/">Explore Tutor AI Enterprise</a>.
+        </p>
+      </section>
     </article>
   </main>
 

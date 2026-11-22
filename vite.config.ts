@@ -5,10 +5,18 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: "/", // 👈 aggiungi questo per deploy su clientmanager.aviastudio.group
+  base: "/",
   server: {
     host: "::",
     port: 8080,
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        tutorAi: path.resolve(__dirname, "products/tutor-ai/index.html"),
+      },
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {

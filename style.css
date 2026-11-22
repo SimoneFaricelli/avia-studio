@@ -284,6 +284,31 @@ nav > div a:hover {
   margin-bottom: 0.35rem;
 }
 
+.article-related-links {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.article-related-links h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.15rem;
+}
+
+.article-related-links ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.article-related-links li {
+  margin-bottom: 0.45rem;
+}
+
+.article-related-links p {
+  margin: 0.8rem 0 0;
+  color: var(--muted-foreground);
+}
+
 footer {
   border-top: 1px solid var(--border);
   padding: 1.35rem 1.2rem;

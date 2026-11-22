@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useSystemTheme } from "@/hooks/useSystemTheme";
+import { useLayoutEffect } from "react";
 
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -13,6 +14,14 @@ const queryClient = new QueryClient();
 
 const App = () => {
   useSystemTheme();
+
+  useLayoutEffect(() => {
+    document.body.classList.add("react-hydrated");
+
+    return () => {
+      document.body.classList.remove("react-hydrated");
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -25,6 +34,7 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/products/tutor-ai" element={<TutorAI />} />
+            <Route path="/products/tutor-ai/" element={<TutorAI />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

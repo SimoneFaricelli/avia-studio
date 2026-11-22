@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import MarkdownIt from "markdown-it";
 
+const SITE_URL = "https://aviastudio.group";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -95,6 +97,44 @@ function replaceAll(template, replacements) {
   }
 
   return result;
+}
+
+function toAbsoluteUrl(urlPath) {
+  if (!urlPath) {
+    return "";
+  }
+
+  if (urlPath.startsWith("http://") || urlPath.startsWith("https://")) {
+    return urlPath;
+  }
+
+  if (urlPath.startsWith("/")) {
+    return `${SITE_URL}${urlPath}`;
+  }
+
+  return `${SITE_URL}/${urlPath}`;
+}
+
+function toIsoDate(dateValue) {
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) {
+    return null;
+  }
+
+  return date.toISOString();
+}
+
+function normalizeTutorAiLinks(htmlContent) {
+  return htmlContent
+    .replaceAll(
+      'href="https://aviastudio.group/products/tutor-ai"',
+      'href="https://aviastudio.group/products/tutor-ai/"'
+    )
+    .replaceAll(
+      'href="/products/tutor-ai"',
+      'href="/products/tutor-ai/"'
+    );
 }
 
 function formatDate(dateValue) {
@@ -222,7 +262,9 @@ const articles = postFiles.map((filename) => {
   const description = parsed.data.description;
   const category = parsed.data.category || "Business AI";
   const date = parsed.data.date;
+  const modifiedDate = parsed.data.updated || parsed.data.modified;
   const image = parsed.data.image;
+  const author = parsed.data.author || "AVIA STUDIO Editorial Team";
   const slug = createSlug(
     filename,
     parsed.data.slug
@@ -256,40 +298,16 @@ const articles = postFiles.map((filename) => {
     parsed.data.readTime ||
     calculateReadTime(parsed.content);
 
-  const htmlContent = markdown.render(
-    parsed.content
-  );
-
-  const articleHtml = replaceAll(
-    articleTemplate,
-    {
-      TITLE: escapeHtml(title),
-      DESCRIPTION: escapeHtml(description),
-      CATEGORY: escapeHtml(category),
-      DATE: escapeHtml(formatDate(date)),
-      READ_TIME: escapeHtml(readTime),
-      IMAGE: escapeHtml(image),
-      CONTENT: htmlContent,
-    }
-  );
-
-  const outputPath = path.join(
-    articlesDirectory,
-    `${slug}.html`
-  );
-
-  fs.writeFileSync(
-    outputPath,
-    articleHtml,
-    "utf8"
-  );
-
   return {
+    sourceFilename: filename,
+    sourceContent: parsed.content,
     title,
     description,
     category,
     date,
+    modifiedDate,
     image,
+    author,
     slug,
     readTime,
   };
@@ -301,6 +319,116 @@ articles.sort(
     new Date(firstArticle.date)
 );
 
+const relatedBySlug = new Map();
+
+for (const currentArticle of articles) {
+  const sameCategory = articles.filter(
+    (candidate) =>
+      candidate.slug !== currentArticle.slug &&
+      candidate.category === currentArticle.category
+  );
+
+  const fallbackArticles = articles.filter(
+    (candidate) => candidate.slug !== currentArticle.slug
+  );
+
+  const related = [...sameCategory];
+
+  for (const candidate of fallbackArticles) {
+    if (related.some((existing) => existing.slug === candidate.slug)) {
+      continue;
+    }
+
+    related.push(candidate);
+
+    if (related.length >= 3) {
+      break;
+    }
+  }
+
+  relatedBySlug.set(currentArticle.slug, related.slice(0, 3));
+}
+
+for (const article of articles) {
+  const htmlContent = normalizeTutorAiLinks(
+    markdown.render(article.sourceContent)
+  );
+
+  const articlePath = `/blog/articles/${article.slug}.html`;
+  const canonicalUrl = `${SITE_URL}${articlePath}`;
+  const absoluteImageUrl = toAbsoluteUrl(article.image);
+  const publishedIso = toIsoDate(article.date);
+  const modifiedIso = toIsoDate(article.modifiedDate);
+  const relatedArticles = relatedBySlug.get(article.slug) || [];
+
+  const relatedLinks = relatedArticles
+    .map((relatedArticle) => {
+      return `<li><a href="/blog/articles/${relatedArticle.slug}.html">${escapeHtml(relatedArticle.title)}</a></li>`;
+    })
+    .join("\n");
+
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    url: canonicalUrl,
+    author: {
+      "@type": "Organization",
+      name: article.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "AVIA STUDIO",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/favicon.png`,
+      },
+    },
+  };
+
+  if (publishedIso) {
+    blogPostingJsonLd.datePublished = publishedIso;
+  }
+
+  if (modifiedIso) {
+    blogPostingJsonLd.dateModified = modifiedIso;
+  }
+
+  if (absoluteImageUrl) {
+    blogPostingJsonLd.image = [absoluteImageUrl];
+  }
+
+  const articleHtml = replaceAll(
+    articleTemplate,
+    {
+      TITLE: escapeHtml(article.title),
+      DESCRIPTION: escapeHtml(article.description),
+      CATEGORY: escapeHtml(article.category),
+      DATE: escapeHtml(formatDate(article.date)),
+      READ_TIME: escapeHtml(article.readTime),
+      IMAGE: escapeHtml(article.image),
+      CONTENT: htmlContent,
+      CANONICAL_URL: escapeHtml(canonicalUrl),
+      ABSOLUTE_IMAGE_URL: escapeHtml(absoluteImageUrl),
+      BLOGPOSTING_JSON_LD: JSON.stringify(blogPostingJsonLd),
+      RELATED_LINKS:
+        relatedLinks ||
+        '<li><a href="/blog/">View all insights</a></li>',
+    }
+  );
+
+  const outputPath = path.join(
+    articlesDirectory,
+    `${article.slug}.html`
+  );
+
+  fs.writeFileSync(
+    outputPath,
+    articleHtml,
+    "utf8"
+  );
+}
 const articleCards = articles
   .map((article) => {
     return `
