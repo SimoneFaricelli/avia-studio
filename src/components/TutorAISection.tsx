@@ -238,10 +238,13 @@ const TutorAISection = () => {
               Tutor AI Enterprise
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
-              AI-powered training that adapts to every employee.
+              Enterprise AI training that adapts to every employee.
             </h1>
             <p className="mt-6 text-base md:text-lg leading-relaxed max-w-xl" style={{ color: "rgba(255,255,255,0.72)" }}>
-              Create personalized corporate training based on each employee's starting level and learning style, with structured lessons, quizzes and an AI Tutor available throughout the learning experience.
+              Tutor AI Enterprise, by AVIA Studio, delivers AI training for employees: AI skills assessment, personalized training and role-based learning paths, with visibility into each employee's learning progress.
+            </p>
+            <p className="mt-4 text-sm max-w-xl" style={{ color: "rgba(255,255,255,0.6)" }}>
+              Learn more about <a href="/blog/articles/what-is-enterprise-ai-training.html" className="underline">enterprise AI training</a>, <a href="/blog/articles/corporate-ai-training-programs.html" className="underline">corporate AI training programs</a> and <a href="/blog/articles/how-to-measure-ai-adoption-in-the-workplace.html" className="underline">AI adoption metrics</a>.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <PrimaryButton dark onClick={goContact}>Book a Demo <ArrowRight className="w-4 h-4" /></PrimaryButton>

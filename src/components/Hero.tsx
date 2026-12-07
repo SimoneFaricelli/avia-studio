@@ -51,18 +51,25 @@ const Hero = () => {
             textVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          From enterprise training to intelligent automation, we build software
-          that helps organizations solve real problems and improve everyday operations.
+          AVIA Studio develops AI software for businesses. Our product Tutor AI Enterprise
+          delivers AI training for employees, with AI skills assessment, personalized
+          role-based learning paths and visibility into learning progress.
         </p>
         <div
           ref={buttonRef}
-          className={`transition-all duration-700 delay-500 ${
+          className={`flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-700 delay-500 ${
             buttonVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
+          <a
+            href="/products/tutor-ai/"
+            className="px-8 py-4 bg-primary text-primary-foreground font-medium rounded-lg hover:opacity-90 transition-all hover:scale-105"
+          >
+            Discover Tutor AI Enterprise
+          </a>
           <button
             onClick={scrollToContact}
-            className="px-8 py-4 bg-primary text-primary-foreground font-medium rounded-lg hover:opacity-90 transition-all hover:scale-105"
+            className="px-8 py-4 border border-border text-foreground font-medium rounded-lg hover:bg-secondary transition-all"
           >
             Let's Talk
           </button>
