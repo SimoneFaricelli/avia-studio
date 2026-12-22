@@ -360,7 +360,7 @@ This approach prevents companies from treating every adoption challenge as a tra
 
 Organizations can start with a small pilot rather than launching a company-wide transformation immediately.
 
-### Days 1â€“7: Identify the Problem
+### Days 1–7: Identify the Problem
 
 Select a team and a recurring workplace task.
 
@@ -370,7 +370,7 @@ Check whether the task is appropriate for AI assistance.
 
 Establish a baseline for task quality and effort.
 
-### Days 8â€“14: Address the Main Barrier
+### Days 8–14: Address the Main Barrier
 
 Choose the intervention based on the diagnostic results.
 
@@ -386,7 +386,7 @@ Avoid introducing several changes simultaneously unless necessary.
 
 A focused pilot makes results easier to interpret.
 
-### Days 15â€“21: Test the New Approach
+### Days 15–21: Test the New Approach
 
 Allow employees to use the approved workflow.
 
@@ -396,7 +396,7 @@ Collect feedback and review outputs.
 
 Do not assume that a positive first impression means the workflow is effective.
 
-### Days 22â€“30: Evaluate and Decide
+### Days 22–30: Evaluate and Decide
 
 Compare results with the baseline.
 
@@ -413,6 +413,70 @@ Then decide whether to:
 Stopping an ineffective use case can be a successful decision.
 
 The goal is to identify where AI creates real value.
+
+## How to Keep Employees Using AI After Rollout
+
+Employees may stop using AI after an initial period of experimentation because the novelty wears off, familiar processes feel easier, or they cannot consistently reproduce useful results.
+
+Even when one employee discovers an effective AI workflow, that knowledge can remain isolated if nobody documents it or shares it with colleagues.
+
+To sustain AI adoption after rollout, companies should turn useful individual experiments into documented, repeatable team practices.
+
+A practical approach involves four steps:
+
+1. **Identify:** Select a recurring task where an approved AI tool provides demonstrable value.
+2. **Document:** Record the workflow, required inputs, instructions, limitations, and quality checks.
+3. **Transfer:** Ask another employee to reproduce the workflow independently.
+4. **Improve:** Update the documented method based on feedback and review it periodically.
+
+This creates a bridge between individual experimentation and shared organizational knowledge.
+
+### Illustrative Example: Sharing an AI Workflow Across a Team
+
+Imagine an operations employee who experiments with an approved AI tool to prepare a weekly project status summary.
+
+The employee uses authorized, non-sensitive project updates to generate a structured first draft.
+
+Before sharing the report, the employee checks project deadlines, verifies completion statuses against the original information, and removes unsupported conclusions.
+
+Rather than keeping the method in a private conversation with the AI tool, the employee documents:
+
+- The purpose of the workflow.
+- The approved tool and permitted input data.
+- The instructions used to generate the summary.
+- The required verification steps.
+- The situations in which manual review or a different approach is necessary.
+
+A colleague then attempts to prepare the next weekly summary independently using the documented method.
+
+If the colleague encounters unclear instructions or inconsistent outputs, both employees review the process and update the documentation.
+
+The team stores the revised workflow in its existing shared knowledge base, internal wiki, or approved document repository.
+
+A designated workflow owner maintains the instructions and reviews them when tools, policies, or business requirements change.
+
+This is an illustrative example, not a documented customer case or a claim of measured business results.
+
+The purpose is to demonstrate how companies can make useful AI practices transferable instead of relying on individual knowledge.
+
+### A Reusable AI Workflow Sharing Checklist
+
+Before introducing an AI-assisted workflow to the wider team, managers and employees can use the following checklist:
+
+- [ ] The recurring workplace task is clearly defined.
+- [ ] The AI tool and input data are approved.
+- [ ] The instructions and workflow steps are documented.
+- [ ] Quality checks and human review requirements are included.
+- [ ] A colleague has tested the workflow independently.
+- [ ] Feedback from the test has been incorporated.
+- [ ] The current version is available in a shared location.
+- [ ] A workflow owner and review date have been assigned.
+
+Managers can review these workflows during existing team meetings rather than creating a separate reporting process.
+
+The goal is not to encourage employees to use AI for every task. It is to make useful, responsible AI practices easier to repeat, share, and improve.
+
+For additional guidance on evaluating whether these practices are becoming part of everyday work, see our guide to [measuring AI adoption in the workplace](https://aviastudio.group/blog/articles/how-to-measure-ai-adoption-in-the-workplace.html).
 
 ## Should Companies Provide More AI Training?
 
